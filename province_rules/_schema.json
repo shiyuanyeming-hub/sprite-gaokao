@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "省份规则配置",
+  "description": "高考志愿助手省份规则配置文件 JSON Schema",
+  "type": "object",
+  "required": [
+    "province_name",
+    "exam_mode",
+    "volunteer_unit",
+    "subject_requirements_supported",
+    "batches",
+    "rank_label",
+    "official_sources",
+    "last_reviewed_year"
+  ],
+  "properties": {
+    "province_name": {
+      "type": "string",
+      "description": "省份名称"
+    },
+    "exam_mode": {
+      "type": "string",
+      "enum": ["传统高考", "3+3", "3+1+2", "其他"],
+      "description": "考试模式"
+    },
+    "volunteer_unit": {
+      "type": "string",
+      "enum": ["院校", "院校专业组", "专业类", "专业(类)+院校"],
+      "description": "志愿填报单位"
+    },
+    "subject_requirements_supported": {
+      "type": "boolean",
+      "description": "是否需要选科约束提示"
+    },
+    "subjects": {
+      "type": "object",
+      "description": "选科方案（仅3+3和3+1+2模式）",
+      "properties": {
+        "first_subject_options": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "首选科目选项（3+1+2 的物理/历史）"
+        },
+        "second_subject_options": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "再选科目选项"
+        }
+      }
+    },
+    "division_types": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "科类划分（传统高考用：文史类、理工类等）"
+    },
+    "batches": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "批次名称列表"
+    },
+    "rank_label": {
+      "type": "string",
+      "description": "本地排名/位次称呼"
+    },
+    "official_sources": {
+      "type": "object",
+      "required": ["exam_board", "admission_plan"],
+      "properties": {
+        "exam_board": {
+          "type": "string",
+          "description": "省教育考试院官网"
+        },
+        "admission_plan": {
+          "type": "string",
+          "description": "招生计划查询入口"
+        },
+        "regulations": {
+          "type": "string",
+          "description": "招生章程查询入口"
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "省份特殊规则提醒"
+    },
+    "last_reviewed_year": {
+      "type": "integer",
+      "description": "配置最近核验年份"
+    }
+  }
+}

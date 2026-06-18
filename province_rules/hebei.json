@@ -1,0 +1,33 @@
+{
+  "province_name": "河北",
+  "exam_mode": "3+1+2",
+  "volunteer_unit": "专业(类)+院校",
+  "subject_requirements_supported": true,
+  "batches": [
+    "本科提前批",
+    "本科批",
+    "专科提前批",
+    "专科批"
+  ],
+  "rank_label": "河北省排名",
+  "official_sources": {
+    "exam_board": "http://www.hebeea.edu.cn/",
+    "admission_plan": "http://www.hebeea.edu.cn/",
+    "regulations": "https://gaokao.chsi.com.cn/（阳光高考网招生章程）"
+  },
+  "notes": "3+1+2模式。实行专业(类)+院校志愿单位，本科批96个平行志愿。 以上信息为基础配置，请以当年本省考试院官方文件为准。",
+  "last_reviewed_year": 2025,
+  "subjects": {
+    "first_subject_options": [
+      "物理",
+      "历史"
+    ],
+    "second_subject_options": [
+      "化学",
+      "生物",
+      "地理",
+      "思想政治"
+    ],
+    "note": "3+1+2模式，'1'为首选科目（物理/历史二选一），'2'为再选科目（四选二），再选科目等级赋分。"
+  }
+}

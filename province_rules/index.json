@@ -1,0 +1,219 @@
+[
+  {
+    "slug": "anhui",
+    "province_name": "安徽",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "beijing",
+    "province_name": "北京",
+    "exam_mode": "3+3",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "chongqing",
+    "province_name": "重庆",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "专业(类)+院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "fujian",
+    "province_name": "福建",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "gansu",
+    "province_name": "甘肃",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "guangdong",
+    "province_name": "广东",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "guangxi",
+    "province_name": "广西",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "guizhou",
+    "province_name": "贵州",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "hainan",
+    "province_name": "海南",
+    "exam_mode": "3+3",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "hebei",
+    "province_name": "河北",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "专业(类)+院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "heilongjiang",
+    "province_name": "黑龙江",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "henan",
+    "province_name": "河南",
+    "exam_mode": "传统高考",
+    "volunteer_unit": "院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "hubei",
+    "province_name": "湖北",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "hunan",
+    "province_name": "湖南",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "jiangsu",
+    "province_name": "江苏",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "jiangxi",
+    "province_name": "江西",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "jilin",
+    "province_name": "吉林",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "liaoning",
+    "province_name": "辽宁",
+    "exam_mode": "3+1+2",
+    "volunteer_unit": "专业(类)+院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "neimenggu",
+    "province_name": "内蒙古",
+    "exam_mode": "传统高考",
+    "volunteer_unit": "院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "ningxia",
+    "province_name": "宁夏",
+    "exam_mode": "传统高考",
+    "volunteer_unit": "院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "qinghai",
+    "province_name": "青海",
+    "exam_mode": "传统高考",
+    "volunteer_unit": "院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "shaanxi",
+    "province_name": "陕西",
+    "exam_mode": "传统高考",
+    "volunteer_unit": "院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "shandong",
+    "province_name": "山东",
+    "exam_mode": "3+3",
+    "volunteer_unit": "专业(类)+院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "shanghai",
+    "province_name": "上海",
+    "exam_mode": "3+3",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "shanxi",
+    "province_name": "山西",
+    "exam_mode": "传统高考",
+    "volunteer_unit": "院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "sichuan",
+    "province_name": "四川",
+    "exam_mode": "传统高考",
+    "volunteer_unit": "院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "tianjin",
+    "province_name": "天津",
+    "exam_mode": "3+3",
+    "volunteer_unit": "院校专业组",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "xinjiang",
+    "province_name": "新疆",
+    "exam_mode": "传统高考",
+    "volunteer_unit": "院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "xizang",
+    "province_name": "西藏",
+    "exam_mode": "传统高考",
+    "volunteer_unit": "院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "yunnan",
+    "province_name": "云南",
+    "exam_mode": "传统高考",
+    "volunteer_unit": "院校",
+    "last_reviewed_year": 2025
+  },
+  {
+    "slug": "zhejiang",
+    "province_name": "浙江",
+    "exam_mode": "3+3",
+    "volunteer_unit": "专业(类)+院校",
+    "last_reviewed_year": 2025
+  }
+]

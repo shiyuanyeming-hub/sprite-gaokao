@@ -1,0 +1,32 @@
+{
+  "province_name": "北京",
+  "exam_mode": "3+3",
+  "volunteer_unit": "院校专业组",
+  "subject_requirements_supported": true,
+  "batches": [
+    "本科提前批",
+    "本科普通批",
+    "专科提前批",
+    "专科普通批"
+  ],
+  "rank_label": "北京市排名",
+  "official_sources": {
+    "exam_board": "https://www.bjeea.cn/",
+    "admission_plan": "https://www.bjeea.cn/html/gkgz/tzgg/",
+    "regulations": "https://gaokao.chsi.com.cn/（阳光高考网招生章程）"
+  },
+  "notes": "3+3模式，选考科目等级赋分。本科普通批30个平行志愿。 以上信息为基础配置，请以当年本省考试院官方文件为准。",
+  "last_reviewed_year": 2025,
+  "subjects": {
+    "first_subject_options": [],
+    "second_subject_options": [
+      "物理",
+      "化学",
+      "生物",
+      "历史",
+      "地理",
+      "思想政治"
+    ],
+    "note": "3+3模式，考生从6门中任选3门作为选考科目，选考科目等级赋分。"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "province_name": "广西",
+  "exam_mode": "3+1+2",
+  "volunteer_unit": "院校专业组",
+  "subject_requirements_supported": true,
+  "batches": [
+    "本科提前批",
+    "本科批",
+    "专科提前批",
+    "专科批"
+  ],
+  "rank_label": "广西排名",
+  "official_sources": {
+    "exam_board": "https://www.gxeea.cn/",
+    "admission_plan": "https://www.gxeea.cn/",
+    "regulations": "https://gaokao.chsi.com.cn/（阳光高考网招生章程）"
+  },
+  "notes": "3+1+2模式，2024年起实行。院校专业组志愿。 以上信息为基础配置，请以当年本省考试院官方文件为准。",
+  "last_reviewed_year": 2025,
+  "subjects": {
+    "first_subject_options": [
+      "物理",
+      "历史"
+    ],
+    "second_subject_options": [
+      "化学",
+      "生物",
+      "地理",
+      "思想政治"
+    ],
+    "note": "3+1+2模式，'1'为首选科目（物理/历史二选一），'2'为再选科目（四选二），再选科目等级赋分。"
+  }
+}

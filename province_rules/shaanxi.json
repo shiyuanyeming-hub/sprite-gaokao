@@ -1,0 +1,25 @@
+{
+  "province_name": "陕西",
+  "exam_mode": "传统高考",
+  "volunteer_unit": "院校",
+  "subject_requirements_supported": false,
+  "batches": [
+    "本科提前批",
+    "本科一批",
+    "本科二批",
+    "专科提前批",
+    "专科批"
+  ],
+  "rank_label": "陕西省排名",
+  "official_sources": {
+    "exam_board": "https://www.sneea.cn/",
+    "admission_plan": "https://www.sneea.cn/",
+    "regulations": "https://gaokao.chsi.com.cn/（阳光高考网招生章程）"
+  },
+  "notes": "传统文理分科。 以上信息为基础配置，请以当年本省考试院官方文件为准。",
+  "last_reviewed_year": 2025,
+  "division_types": [
+    "文史类",
+    "理工类"
+  ]
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import os, random, json
 from datetime import datetime
 from typing import Optional
@@ -36,7 +37,7 @@ st.set_page_config(
     page_title="雪碧·高考志愿决策助手",
     page_icon="❄️",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 # ═══════════════════════════════════════════════════════════════
@@ -92,6 +93,12 @@ st.markdown("""
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
 }
 
+.block-container {
+    max-width: 1120px;
+    padding-top: 1.6rem;
+    padding-bottom: 2.4rem;
+}
+
 .stApp .material-icons,
 .stApp .material-icons-outlined,
 .stApp .material-icons-round,
@@ -131,45 +138,43 @@ div[data-testid="stToolbar"] {visibility: hidden;}
 ::-webkit-scrollbar-thumb {background: #d1d5db; border-radius: 3px;}
 
 /* ============================== */
-/*  SIDEBAR — 强制始终可见        */
+/*  SIDEBAR                       */
 /* ============================== */
 [data-testid="stSidebar"] {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    transform: none !important;
-    translate: 0 !important;
-    margin-left: 0 !important;
-    left: 0 !important;
-    position: static !important;
-    width: 21rem !important;
-    min-width: 21rem !important;
-    max-width: none !important;
-    flex-shrink: 0 !important;
     background: linear-gradient(180deg, #fafbfc 0%, #f0f4f8 100%) !important;
     border-right: 1px solid var(--border) !important;
-    box-shadow: var(--shadow-lg) !important;
+    box-shadow: 12px 0 32px rgba(15, 23, 42, 0.06) !important;
 }
-/* 主内容区不要被挤压 */
-[data-testid="stAppViewContainer"] {
-    display: flex !important;
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.1rem;
 }
-[data-testid="stAppViewContainer"] > section:last-child {
-    flex: 1 !important;
-}
-/* 隐藏侧边栏所有折叠/展开按钮 */
+
 [data-testid="collapsedControl"],
+[data-testid="stExpandSidebarButton"],
 [data-testid="stSidebarCollapseButton"],
-[data-testid="stSidebar"] button[data-testid="baseButton-header"],
-[data-testid="stSidebar"] button[kind="header"],
-[data-testid="stSidebar"] > div:first-child button,
-header[data-testid="stHeader"] [data-testid="collapsedControl"],
 button[aria-label="Close sidebar"],
 button[aria-label="Open sidebar"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
+    opacity: 0.92 !important;
+}
+
+[data-testid="stExpandSidebarButton"] {
+    align-items: center !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid rgba(148, 163, 184, 0.35) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12) !important;
+    color: #0f172a !important;
+    display: inline-flex !important;
+    height: 38px !important;
+    justify-content: center !important;
+    left: 12px !important;
+    pointer-events: auto !important;
+    position: fixed !important;
+    top: 12px !important;
+    visibility: visible !important;
+    width: 38px !important;
+    z-index: 100000 !important;
 }
 
 /* ============================== */
@@ -214,6 +219,77 @@ button[aria-label="Open sidebar"] {
     margin-top: 12px; font-style: italic;
 }
 
+@media (max-width: 760px) {
+    .block-container {
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+        padding-top: 3rem;
+    }
+
+    [data-testid="stSidebar"] {
+        max-width: min(88vw, 20rem) !important;
+    }
+
+    [data-testid="collapsedControl"],
+    [data-testid="stExpandSidebarButton"],
+    [data-testid="stSidebarCollapseButton"],
+    [data-testid="stSidebar"] button[kind="headerNoPadding"][data-testid="stBaseButton-headerNoPadding"],
+    button[aria-label="Close sidebar"],
+    button[aria-label="Open sidebar"] {
+        align-items: center !important;
+        background: rgba(255, 255, 255, 0.96) !important;
+        border: 1px solid rgba(148, 163, 184, 0.35) !important;
+        border-radius: 10px !important;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14) !important;
+        color: #0f172a !important;
+        display: inline-flex !important;
+        height: 38px !important;
+        justify-content: center !important;
+        left: 10px !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        position: fixed !important;
+        top: 10px !important;
+        transform: none !important;
+        visibility: visible !important;
+        width: 38px !important;
+        z-index: 100000 !important;
+    }
+
+    .hero {
+        border-radius: 16px;
+        margin-bottom: 16px;
+        padding: 24px 20px;
+    }
+
+    .hero h1 {
+        font-size: 1.55rem;
+        line-height: 1.25;
+    }
+
+    .hero p {
+        font-size: 0.84rem;
+        line-height: 1.7;
+    }
+
+    [data-testid="stRadio"] div[role="radiogroup"] {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+    }
+
+    [data-testid="stRadio"] div[role="radiogroup"] label {
+        flex: 0 0 auto;
+        min-height: 36px;
+        padding: 0 10px;
+        white-space: nowrap;
+    }
+
+    .card {
+        padding: 16px;
+    }
+}
+
 /* ============================== */
 /*  CARDS                         */
 /* ============================== */
@@ -251,21 +327,28 @@ button[aria-label="Open sidebar"] {
 /* ============================== */
 .quote-box {
     background: linear-gradient(135deg, #f0f9ff, #ecfdf5);
-    border: 1px solid #bae6fd;
+    border: 1px solid rgba(14, 165, 233, 0.22);
     border-radius: var(--radius);
-    padding: 14px 18px;
-    margin: 10px 0;
-    font-size: 0.84rem;
+    padding: 12px 13px;
+    margin: 8px 0;
+    font-size: 0.82rem;
     color: #075985;
-    line-height: 1.55;
+    line-height: 1.62;
     box-shadow: var(--shadow-sm);
 }
 .quote-box .label {
-    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
-    color: var(--brand-600); margin-bottom: 6px; font-weight: 700;
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.03em;
+    color: var(--brand-600); margin-bottom: 5px; font-weight: 750;
+}
+.quote-box strong {
+    color: #075985;
+    font-weight: 800;
 }
 .quote-box.green-light {
     background: #ecfdf5; border-color: #6ee7b7; color: #065f46;
+}
+.quote-box.green-light strong {
+    color: #065f46;
 }
 
 /* ============================== */
@@ -323,32 +406,46 @@ button[aria-label="Open sidebar"] {
 }
 
 /* ============================== */
-/*  TABS                          */
+/*  NAVIGATION                    */
 /* ============================== */
-.stTabs [data-baseweb="tab-list"] {
-    gap: 4px;
+[data-testid="stRadio"] div[role="radiogroup"] {
+    align-items: center;
     background: var(--bg-card);
     border-radius: var(--radius);
-    padding: 5px;
     border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 5px;
     box-shadow: var(--shadow-sm);
 }
-.stTabs [data-baseweb="tab"] {
-    border-radius: var(--radius-sm) !important;
-    padding: 10px 20px !important;
-    font-weight: 600 !important;
-    font-size: 0.88rem !important;
-    border: none !important;
-    background: transparent !important;
-    color: var(--text-secondary) !important;
-    transition: all 0.15s !important;
+
+[data-testid="stRadio"] div[role="radiogroup"] label {
+    align-items: center;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    min-height: 38px;
+    padding: 0 12px;
+    transition: all 0.15s;
 }
-.stTabs [data-baseweb="tab"]:hover { background: #f8fafc !important; color: var(--brand-700) !important; }
-.stTabs [data-baseweb="tab"][aria-selected="true"] {
-    background: white !important;
-    color: var(--brand-700) !important;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08) !important;
-    font-weight: 700 !important;
+
+[data-testid="stRadio"] div[role="radiogroup"] label:hover {
+    background: #f8fafc;
+    color: var(--brand-700);
+}
+
+[data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) {
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    color: var(--brand-700);
+    font-weight: 750;
+}
+
+[data-testid="stRadio"] div[role="radiogroup"] label > div:first-child {
+    display: none;
 }
 
 /* ============================== */
@@ -466,25 +563,6 @@ section[data-testid="stExpander"] > div:first-child {
 """, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
-#  Force sidebar open — clear saved collapsed state
-# ═══════════════════════════════════════════════════════════════
-st.markdown("""
-<script>
-(function(){
-  // 清除 Streamlit 记住的侧边栏收起状态
-  var keys = Object.keys(localStorage).concat(Object.keys(sessionStorage||{}));
-  for (var i=0; i<keys.length; i++) {
-    var k = keys[i];
-    if (/sidebar/i.test(k) || /collap/i.test(k) || /stSidebar/i.test(k)) {
-      localStorage.removeItem(k);
-      try { sessionStorage.removeItem(k); } catch(e) {}
-    }
-  }
-})();
-</script>
-""", unsafe_allow_html=True)
-
-# ═══════════════════════════════════════════════════════════════
 #  Easter Egg Data
 # ═══════════════════════════════════════════════════════════════
 
@@ -531,6 +609,12 @@ EASTER_EGG_MAP: dict[str, int] = {
     "交通":-1,"航空航天":-1,"船舶":-1,
 }
 
+PAGE_LABELS = [
+    "📝 画像·报告", "📊 分析报告", "📋 草案·体检",
+    "🧰 工具箱", "🎮 选专业闯关",
+]
+PAGE_REPORT = PAGE_LABELS[1]
+
 # ═══════════════════════════════════════════════════════════════
 #  Session State
 # ═══════════════════════════════════════════════════════════════
@@ -540,6 +624,8 @@ DEFAULTS = {
     "generation_count": 0, "api_key_set": False,
     "deepseek_api_key": "", "local_check": None, "ai_check": None,
     "quote_idx": random.randint(0, len(QUOTES)-1),
+    "active_page": PAGE_LABELS[0], "nav_version": 0,
+    "report_just_generated": False,
     # Game state
     "game_started": False, "game_step": 0, "game_history": [],
     "game_gender": None, "game_wealth": None, "game_score": None,
@@ -551,6 +637,38 @@ for k, v in DEFAULTS.items():
 
 def _remaining() -> int:
     return max(0, MAX_GENERATIONS - st.session_state.generation_count)
+
+
+def _inline_markdown(text: str) -> str:
+    """Render simple inline emphasis inside HTML cards without changing words."""
+    parts = html.escape(text or "").split("**")
+    rendered: list[str] = []
+    for i, part in enumerate(parts):
+        rendered.append(f"<strong>{part}</strong>" if i % 2 else part)
+    return "".join(rendered)
+
+
+def _default_batch(province_rules: dict) -> str:
+    batches = province_rules.get("batches", []) if province_rules else []
+    if not batches:
+        return ""
+    return batches[min(1, len(batches) - 1)]
+
+
+def _current_profile_context(province_rules: dict) -> dict:
+    return {
+        "exam_year": st.session_state.get("profile_exam_year", "2025"),
+        "score": st.session_state.get("profile_score", 560),
+        "rank": st.session_state.get("profile_rank", ""),
+        "division_str": st.session_state.get("profile_division_str", "未提供"),
+        "batch": st.session_state.get("profile_batch", _default_batch(province_rules)),
+        "budget": st.session_state.get("profile_budget", "1-2万/年"),
+        "accept_private": st.session_state.get("profile_accept_private", False),
+        "accept_sino": st.session_state.get("profile_accept_sino", False),
+        "city_pref": st.session_state.get("profile_city_pref", ""),
+        "major_pref": st.session_state.get("profile_major_pref", ""),
+        "career_goal": st.session_state.get("profile_career_goal", ""),
+    }
 
 # ═══════════════════════════════════════════════════════════════
 #  Sidebar
@@ -626,7 +744,7 @@ with st.sidebar:
     st.divider()
     idx = st.session_state.quote_idx
     icon, title, quote = QUOTES[idx]
-    st.markdown(f'<div class="quote-box"><div class="label">⚡ {icon} {title}</div>{quote}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="quote-box"><div class="label">⚡ {icon} {title}</div>{_inline_markdown(quote)}</div>', unsafe_allow_html=True)
     if st.button("🔄 换一条", use_container_width=True):
         st.session_state.quote_idx = (idx + 1) % len(QUOTES)
         st.rerun()
@@ -662,19 +780,29 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
-#  Tabs
+#  Page Navigation
 # ═══════════════════════════════════════════════════════════════
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "📝 画像·报告", "📊 分析报告", "📋 草案·体检",
-    "🧰 工具箱", "🎮 选专业闯关",
-])
+if st.session_state.active_page not in PAGE_LABELS:
+    st.session_state.active_page = PAGE_LABELS[0]
+
+nav_key = f"page_nav_{st.session_state.nav_version}"
+active_page = st.radio(
+    "页面",
+    PAGE_LABELS,
+    index=PAGE_LABELS.index(st.session_state.active_page),
+    horizontal=True,
+    label_visibility="collapsed",
+    key=nav_key,
+)
+st.session_state.active_page = active_page
+report = st.session_state.report
 
 # ═══════════════════════════════════════════════════════════════
 #  TAB 1 — 画像·生成报告
 # ═══════════════════════════════════════════════════════════════
 
-with tab1:
+if active_page == PAGE_LABELS[0]:
     with st.expander("💡 灵魂三问 — 分析前必过的三关", expanded=True):
         c1, c2, c3 = st.columns(3)
         with c1:
@@ -729,39 +857,42 @@ with tab1:
 
     c1, c2, c3 = st.columns(3)
     with c1:
-        exam_year = st.selectbox("高考年份", ["2025", "2026", "2027"], index=0)
-        score = st.number_input("高考分数", 100, 750, 560, step=1)
+        exam_year = st.selectbox("高考年份", ["2025", "2026", "2027"], index=0, key="profile_exam_year")
+        score = st.number_input("高考分数", 100, 750, 560, step=1, key="profile_score")
     with c2:
-        rank = st.text_input("位次/排名 ⚠️必填", placeholder="如 15234", help="省内排名。不填分析准确度大幅降低。")
+        rank = st.text_input("位次/排名 ⚠️必填", placeholder="如 15234", help="省内排名。不填分析准确度大幅降低。", key="profile_rank")
     with c3:
         subj = store.get_subject_options(slug)
         if subj["type"] == "3+3":
-            sel = st.multiselect("选考科目（任选3门）", subj["options"], default=subj["options"][:3], max_selections=3)
+            sel = st.multiselect("选考科目（任选3门）", subj["options"], default=subj["options"][:3], max_selections=3, key="profile_subjects_3_3")
             division_str = "、".join(sel) if sel else "未选择"
         elif subj["type"] == "3+1+2":
-            first = st.selectbox("首选科目", subj["first"])
-            second = st.multiselect("再选科目（选2门）", subj["second"], default=subj["second"][:2], max_selections=2)
+            first = st.selectbox("首选科目", subj["first"], key="profile_first_subject")
+            second = st.multiselect("再选科目（选2门）", subj["second"], default=subj["second"][:2], max_selections=2, key="profile_second_subjects")
             division_str = f"首选{first}，再选{'、'.join(second)}" if second else f"首选{first}"
         else:
-            division_str = st.selectbox("科类", subj.get("divisions", ["文史类", "理工类"]))
+            division_str = st.selectbox("科类", subj.get("divisions", ["文史类", "理工类"]), key="profile_division")
+        st.session_state.profile_division_str = division_str
 
     c1, c2, c3 = st.columns(3)
     with c1:
         batches = province.get("batches", [])
-        batch = st.selectbox("批次", batches, index=min(1, len(batches)-1) if batches else 0)
+        current_batch = st.session_state.get("profile_batch")
+        batch_index = batches.index(current_batch) if current_batch in batches else min(1, len(batches)-1) if batches else 0
+        batch = st.selectbox("批次", batches, index=batch_index, key="profile_batch")
     with c2:
-        budget = st.selectbox("家庭年学费预算 💰", ["1万以下/年","1-2万/年","2-5万/年","5-10万/年","10万以上/年","不限"], index=1)
+        budget = st.selectbox("家庭年学费预算 💰", ["1万以下/年","1-2万/年","2-5万/年","5-10万/年","10万以上/年","不限"], index=1, key="profile_budget")
     with c3:
-        accept_private = st.checkbox("可接受民办院校", value=False)
-        accept_sino = st.checkbox("可接受中外合作", value=False)
+        accept_private = st.checkbox("可接受民办院校", value=False, key="profile_accept_private")
+        accept_sino = st.checkbox("可接受中外合作", value=False, key="profile_accept_sino")
 
     st.divider()
     st.markdown("### 🎯 偏好与目标")
 
     pc1, pc2, pc3 = st.columns(3)
-    city_pref = pc1.text_input("🏙️ 城市偏好", placeholder="如：北京、长三角、不限")
-    major_pref = pc2.text_input("📚 专业偏好", placeholder="如：计算机类、医学类、不限")
-    career_goal = pc3.text_input("🎯 就业倾向", placeholder="如：考公、互联网、考研")
+    city_pref = pc1.text_input("🏙️ 城市偏好", placeholder="如：北京、长三角、不限", key="profile_city_pref")
+    major_pref = pc2.text_input("📚 专业偏好", placeholder="如：计算机类、医学类、不限", key="profile_major_pref")
+    career_goal = pc3.text_input("🎯 就业倾向", placeholder="如：考公、互联网、考研", key="profile_career_goal")
 
     # Easter egg triggers
     if major_pref:
@@ -772,7 +903,7 @@ with tab1:
                 triggered = idx; break
         if triggered is not None and triggered >= 0:
             icon, title, quote = QUOTES[triggered]
-            st.markdown(f'<div class="quote-box"><div class="label">⚡ 旁白：{icon} {title}</div>{quote}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="quote-box"><div class="label">⚡ 旁白：{icon} {title}</div>{_inline_markdown(quote)}</div>', unsafe_allow_html=True)
         elif triggered == -2:
             st.markdown(f'<div class="quote-box" style="background:#fffbeb;border-color:#fde68a;color:#92400e;"><div class="label" style="color:#b45309;">🟡 黄灯 — 条件允许可以选，条件不够三思</div>这个方向前途不差，但前提苛刻——能不能供、能不能熬、能不能考过关键考试。<strong>想清楚再跳。</strong></div>', unsafe_allow_html=True)
         elif triggered == -1:
@@ -798,7 +929,7 @@ with tab1:
     if go:
         if st.session_state.generation_count == 0:
             st.info("⚠️ 免责声明：本报告由 AI 基于公开就业数据生成，仅供信息整理参考。请以官方文件为准。")
-        with st.spinner("🏠问家境→📊查位次→💼翻就业数据→🎯给判断…"):
+        with st.status("🏠问家境→📊查位次→💼翻就业数据→🎯给判断…", expanded=False) as status:
             try:
                 advisor = get_advisor()
                 report = advisor.generate({
@@ -810,9 +941,13 @@ with tab1:
                 }, province)
                 st.session_state.report = report
                 st.session_state.generation_count += 1
-                st.success("✅ 报告生成完成 → 切换到「📊 分析报告」查看")
-                st.balloons()
+                st.session_state.active_page = PAGE_REPORT
+                st.session_state.nav_version += 1
+                st.session_state.report_just_generated = True
+                status.update(label="✅ 报告生成完成", state="complete", expanded=False)
+                st.rerun()
             except Exception:
+                status.update(label="分析暂不可用", state="error", expanded=False)
                 st.error("分析暂不可用，请检查 API Key 或稍后重试")
 
 
@@ -820,8 +955,10 @@ with tab1:
 #  TAB 2 — 分析报告
 # ═══════════════════════════════════════════════════════════════
 
-with tab2:
-    report = st.session_state.report
+if active_page == PAGE_LABELS[1]:
+    if st.session_state.report_just_generated:
+        st.toast("✅ 报告生成完成")
+        st.session_state.report_just_generated = False
     if not report:
         st.info("👈 请先在「📝 画像·报告」填写信息并生成报告")
     else:
@@ -884,7 +1021,8 @@ with tab2:
 #  TAB 3 — 志愿草案·体检
 # ═══════════════════════════════════════════════════════════════
 
-with tab3:
+if active_page == PAGE_LABELS[2]:
+    ctx = _current_profile_context(province)
     drafts: list[DraftEntry] = st.session_state.drafts
 
     with st.expander("➕ 添加候选志愿", expanded=len(drafts)==0):
@@ -925,7 +1063,7 @@ with tab3:
         ac1, ac2, ac3 = st.columns(3)
         with ac1:
             if st.button("🔍 本地体检（免费）", use_container_width=True):
-                st.session_state.local_check = check_draft_local(drafts, {"budget":budget,"rank":rank,"division_or_subjects":division_str,"accept_private":accept_private})
+                st.session_state.local_check = check_draft_local(drafts, {"budget":ctx["budget"],"rank":ctx["rank"],"division_or_subjects":ctx["division_str"],"accept_private":ctx["accept_private"]})
             if st.session_state.local_check:
                 with st.expander("📋 体检报告", expanded=True):
                     st.markdown(format_check_report(st.session_state.local_check))
@@ -936,12 +1074,12 @@ with tab3:
                         ds_text = "\n".join(f"- {d.school}/{d.major}/{d.city}/{d.tuition}/{d.tier}" for d in drafts)
                         advisor = get_advisor()
                         st.session_state.ai_check = advisor.generate({
-                            "province":selected_name,"year":exam_year,"score":score,"rank":rank or "未提供",
-                            "division_or_subjects":division_str,"batch":batch,"budget":budget,
-                            "accept_private":accept_private,"accept_sino_foreign":accept_sino,
-                            "city_preference":city_pref or None,
+                            "province":selected_name,"year":ctx["exam_year"],"score":ctx["score"],"rank":ctx["rank"] or "未提供",
+                            "division_or_subjects":ctx["division_str"],"batch":ctx["batch"],"budget":ctx["budget"],
+                            "accept_private":ctx["accept_private"],"accept_sino_foreign":ctx["accept_sino"],
+                            "city_preference":ctx["city_pref"] or None,
                             "major_preference":f"以下是志愿草案，请逐条点评：\n{ds_text}",
-                            "career_goal":career_goal or "检查梯度、专业就业一致性、城市匹配度",
+                            "career_goal":ctx["career_goal"] or "检查梯度、专业就业一致性、城市匹配度",
                         }, province)
                         st.session_state.generation_count += 1
                     except Exception:
@@ -954,8 +1092,8 @@ with tab3:
                         st.markdown(f'<div class="alert red">{r}</div>', unsafe_allow_html=True)
         with ac3:
             if st.button("📋 导出 Markdown", use_container_width=True):
-                md = _export(selected_name, {"year":exam_year,"score":score,"rank":rank,"division":division_str,"batch":batch,"budget":budget,"city_pref":city_pref,"major_pref":major_pref,"career":career_goal}, report, drafts, st.session_state.get("local_check"))
-                st.download_button("⬇ 下载 .md", md, f"高考志愿_{selected_name}_{exam_year}.md", mime="text/markdown")
+                md = _export(selected_name, {"year":ctx["exam_year"],"score":ctx["score"],"rank":ctx["rank"],"division":ctx["division_str"],"batch":ctx["batch"],"budget":ctx["budget"],"city_pref":ctx["city_pref"],"major_pref":ctx["major_pref"],"career":ctx["career_goal"]}, report, drafts, st.session_state.get("local_check"))
+                st.download_button("⬇ 下载 .md", md, f"高考志愿_{selected_name}_{ctx['exam_year']}.md", mime="text/markdown")
                 with st.expander("📄 预览", expanded=False):
                     st.text_area("Markdown", md, height=300, key="md_preview")
 
@@ -964,7 +1102,7 @@ with tab3:
 #  TAB 4 — 工具箱
 # ═══════════════════════════════════════════════════════════════
 
-with tab4:
+if active_page == PAGE_LABELS[3]:
     st.markdown("### 🧰 零成本工具箱")
 
     tt1, tt2 = st.columns(2)
@@ -1720,7 +1858,7 @@ def _render_ending(gender, wealth, score, major):
 
 
 # ---- Render Game Tab ----
-with tab5:
+if active_page == PAGE_LABELS[4]:
     st.markdown("### 🎮 选高薪专业闯关挑战")
     st.caption("回答几个问题，看看你的选择通向哪里。答错了别怪我说话难听——就业市场比我难听一百倍。")
 
